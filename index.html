@@ -91,12 +91,29 @@ h1{font-size:clamp(40px,8vw,84px);line-height:1.05;margin:26px 0 14px;letter-spa
 .steps{counter-reset:s;margin-top:26px;display:grid;gap:12px;text-align:left}
 .steps div{counter-increment:s;padding:14px 16px 14px 58px;position:relative;border:1px solid var(--line);border-radius:14px;background:rgba(7,7,15,.5);color:var(--muted);font-size:15px}
 .steps div::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:700}
+.notes{margin-top:22px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:rgba(7,7,15,.5);color:var(--muted);font-size:14.5px}.notes b{color:var(--text)}.notes ul{margin:8px 0 0 18px;padding:0;display:grid;gap:4px}
 .note{margin-top:20px;font-size:13.5px;color:var(--muted);border-left:3px solid var(--acc);padding:8px 14px;text-align:left;background:rgba(124,108,255,.07);border-radius:0 10px 10px 0}
 /* news */
 .tl{border-left:2px solid var(--line2);padding-left:26px;display:grid;gap:26px;margin-left:8px}
 .tl article{position:relative}.tl article::before{content:"";position:absolute;left:-34px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 14px var(--acc)}
 .tl h3{font-size:19px}.tl h3 small{color:var(--acc2);font-weight:600;font-size:13px;margin-left:8px}
 .tl p{color:var(--muted);font-size:15px}
+/* store (1.1.0) */
+.acct{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.acct .who{color:var(--muted);font-size:14px}.acct .who b{color:var(--text)}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:12px}
+.frm{max-width:420px;border:1px solid var(--line2);border-radius:var(--r);padding:24px;background:var(--panel);display:grid;gap:12px}
+.frm label{display:grid;gap:5px;font-size:13px;color:var(--muted)}
+.frm input{background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:10px;padding:11px 12px;color:var(--text);font:inherit;outline:none}
+.frm input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(124,108,255,.25)}
+.frm .msg{font-size:13.5px;min-height:18px;color:var(--pink)}.frm .msg.ok{color:var(--ok)}
+.frm .alt{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px}.frm .alt button{background:none;border:0;color:var(--acc2);cursor:pointer;font:inherit;padding:0}
+.sgame{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden}
+.sgame::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 0%,var(--c),transparent 62%);opacity:.3;pointer-events:none}
+.sgame>*{position:relative}.sgame b{font-size:17px}.sgame span{color:var(--muted);font-size:13.5px}
+.sgame .meta2{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.sgame .meta2 i{font-style:normal;border:1px solid var(--line);border-radius:99px;padding:2px 9px;background:rgba(124,108,255,.08)}
+.sgame .btn{margin-top:8px;align-self:flex-start}
+.snote{color:var(--muted);font-size:14px;margin-top:20px}
 /* faq */
 details{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px;overflow:hidden}
 summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
@@ -124,7 +141,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <li><a class="lnk" href="#accueil">Accueil</a></li>
     <li><a class="lnk" href="#fonctions">Fonctionnalités</a></li>
     <li><a class="lnk" href="#jeux">Jeux</a></li>
-    
+    <li><a class="lnk" href="#musique">Musique</a></li>
+    <li><a class="lnk" href="#store">Store</a></li>
     <li><a class="lnk" href="#news">Nouveautés</a></li>
     <li><a class="lnk" href="#faq">FAQ</a></li>
     <li><a class="lnk dl" href="#download">DOWNLOAD</a></li>
@@ -135,14 +153,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section id="accueil" class="hero"><div class="wrap">
   <img class="logo" src="data:image/png;base64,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" alt="Logo Moonlight">
   <h1>Moonlight</h1>
-  <p class="lead">Le launcher sombre et néon pour lancer tes jeux HTML, au même endroit.</p>
+  <p class="lead">Le launcher sombre et néon qui réunit tes jeux HTML, tes jeux PC et ta musique au même endroit.</p>
   <div class="btns">
     <a class="btn main" href="#download">⬇ Télécharger pour Windows</a>
     <a class="btn" href="#fonctions">Découvrir</a>
   </div>
-  <div class="chips"><span>Gratuit</span><span>Windows 10 / 11</span><span>6 jeux inclus</span></div>
+  <div class="chips"><span>Gratuit</span><span>Windows 10 / 11</span><span>6 langues</span><span>9 jeux inclus</span></div>
   <div class="mock rv" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>
-    <div class="body"><div class="side"><div class="a">Bibliothèque</div><div>Paramètres</div></div>
+    <div class="body"><div class="side"><div class="a">Bibliothèque</div><div>Jeux PC</div><div>Musique</div><div>Paramètres</div></div>
     <div class="cards">
       <div class="card" style="background:linear-gradient(135deg,#ffb34755,#1a1a2e)">Brise-Lune</div>
       <div class="card" style="background:linear-gradient(135deg,#ff9a5a55,#1a1a2e)">Fusion Lunaire</div>
@@ -157,12 +175,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="rv"><span class="tag">Fonctionnalités</span><h2>Tout ce qu'il te faut, en un lieu.</h2><p class="sub">Moonlight remplace le bazar d'icônes et de lanceurs par une seule application élégante.</p></div>
   <div class="grid">
     <div class="box rv"><div class="ic">🎮</div><h3>Jeux HTML</h3><p>Lance des jeux HTML dans une fenêtre dédiée ou dans ton navigateur. Ajoute les tiens en quelques clics.</p></div>
-    
-    
-    
-    
-    
-    
+    <div class="box rv"><div class="ic">🖥️</div><h3>Jeux PC</h3><p>Détection automatique de tes jeux Steam, Epic et Xbox, avec leurs bannières et ton temps de jeu.</p></div>
+    <div class="box rv"><div class="ic">🎵</div><h3>Moonlight Musics</h3><p>Un lecteur de musique intégré : tes fichiers, des playlists, des radios en ligne.</p></div>
+    <div class="box rv"><div class="ic">🖼️</div><h3>Bannières</h3><p>Chaque jeu a sa bannière. Change-la quand tu veux, ou laisse Moonlight les rafraîchir tous les 3 jours.</p></div>
+    <div class="box rv"><div class="ic">💬</div><h3>Présence Discord</h3><p>Montre à tes amis à quoi tu joues, directement sur ton profil Discord.</p></div>
+    <div class="box rv"><div class="ic">🌍</div><h3>6 langues</h3><p>Français, anglais, espagnol, allemand, portugais, italien. Moonlight suit la langue de Windows.</p></div>
+    <div class="box rv"><div class="ic">🎨</div><h3>Personnalisable</h3><p>Couleur d'accent, vue de démarrage, animations réduites, zone de notification et bien plus dans les paramètres.</p></div>
+    <div class="box rv"><div class="ic">🛒</div><h3>Moonlight Store</h3><p>Des jeux HTML créés par la communauté, et les mods Minecraft de Modrinth, installés en un clic.</p></div>
+    <div class="box rv"><div class="ic">👤</div><h3>Comptes &amp; profils</h3><p>Un compte gratuit (e-mail, pseudo, mot de passe), le même sur le site et dans Moonlight.</p></div>
+    <div class="box rv"><div class="ic">🔄</div><h3>Mises à jour automatiques</h3><p>Moonlight te prévient quand une nouvelle version sort et l'installe en un clic.</p></div>
     <div class="box rv"><div class="ic">🌙</div><h3>Sombre et néon</h3><p>Une interface nocturne soignée, pensée pour les longues sessions.</p></div>
     <div class="box rv"><div class="ic">📴</div><h3>Hors ligne</h3><p>Les jeux fournis fonctionnent sans connexion, dès l'installation.</p></div>
     <div class="box rv"><div class="ic">⚡</div><h3>Léger</h3><p>Démarrage rapide, peu de mémoire, et tes données restent sur ton PC.</p></div>
@@ -170,11 +191,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div></section>
 
 <section id="jeux"><div class="wrap">
-  <div class="rv"><span class="tag">Jeux</span><h2>6 jeux lunaires inclus.</h2><p class="sub">Des jeux HTML fournis avec Moonlight, jouables hors ligne dès l'installation.</p></div>
+  <div class="rv"><span class="tag">Jeux</span><h2>9 jeux lunaires inclus.</h2><p class="sub">Des jeux HTML fournis avec Moonlight, jouables hors ligne dès l'installation.</p></div>
   <div class="grid" id="gamegrid"></div>
 </div></section>
 
+<section id="musique"><div class="wrap split">
+  <div class="rv"><span class="tag">Moonlight Musics</span><h2>Ta musique, aux couleurs de la nuit.</h2>
+    <p class="sub" style="margin-bottom:22px">Un lecteur complet intégré à Moonlight, qui continue pendant que tu navigues.</p>
+    <ul class="list">
+      <li><b>Tes propres sons</b> : ajoute des fichiers ou des dossiers (mp3, flac, ogg, wav, m4a…), ou glisse-dépose.</li>
+      <li><b>Playlists</b> : crée, renomme, réordonne, et like tes titres préférés.</li>
+      <li><b>En ligne</b> : radios intégrées (SomaFM, Radio Paradise, FIP) et tes propres liens audio.</li>
+      <li><b>Contrôles partout</b> : touches multimédia, zone de notification, notifications de titre.</li>
+    </ul></div>
+  <div class="player rv" aria-hidden="true"><div class="art">☾</div><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="prog"><i></i></div><p><b>Nuit Claire</b>Moonlight Musics</p></div>
+</div></section>
 
+<section id="store"><div class="wrap">
+  <div class="rv"><span class="tag">Moonlight Store</span><h2>Des jeux faits par la communauté.</h2>
+    <p class="sub">Parcours les jeux HTML publiés par les joueurs et par l'équipe. <b>Un compte est requis</b> (gratuit). Pour installer un jeu, clique sur « Ouvrir dans Moonlight » : l'application s'ouvre sur la fiche du jeu, rien n'est installé sans ton accord. La publication d'un jeu se fait depuis l'application et passe par une validation.</p></div>
+  <div id="st-off" hidden><div class="box"><h3>Bientôt disponible</h3><p>Le Store n'est pas encore ouvert sur ce site. Les comptes arrivent avec la version 1.1.0 de Moonlight.</p></div></div>
+  <div id="st-on" hidden>
+    <div class="acct" id="acct"></div>
+    <form class="frm" id="frm" novalidate hidden>
+      <b id="frm-t"></b>
+      <label id="l-name">Pseudo<input id="f-name" maxlength="20" autocomplete="username" spellcheck="false"></label>
+      <label>Adresse e-mail<input id="f-mail" type="email" maxlength="254" autocomplete="email"></label>
+      <label id="l-pass">Mot de passe (8 caractères minimum)<input id="f-pass" type="password" maxlength="72" autocomplete="current-password"></label>
+      <div class="msg" id="f-msg" role="status"></div>
+      <button class="btn main" id="f-go" type="submit"></button>
+      <div class="alt"><button type="button" id="a-1"></button><button type="button" id="a-2"></button></div>
+    </form>
+    <div id="st-games" hidden>
+      <div class="grid" id="st-grid"></div>
+      <p class="snote" id="st-empty" hidden>Aucun jeu publié pour le moment.</p>
+      <p class="snote">Mods Minecraft : ils se parcourent et s'installent depuis Moonlight (onglet Store → Mods), grâce à <a href="https://modrinth.com" target="_blank" rel="noopener" style="color:var(--acc2)">Modrinth</a>.</p>
+    </div>
+  </div>
+</div></section>
 
 <section id="download"><div class="wrap">
   <div class="dlbox rv">
@@ -182,8 +236,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <span class="tag" style="display:block;width:max-content;margin:0 auto 12px">DOWNLOAD</span>
     <h2>Télécharge Moonlight</h2>
     <p class="sub" style="margin:0 auto">Installateur Windows : raccourci bureau, menu Démarrer et désinstallation propre.</p>
-    <a class="btn main big" id="dlbtn" href="Moonlight-Setup-1.0.0.exe" download>⬇ Télécharger Moonlight pour Windows</a>
-    <div class="meta"><span>Version <b id="ver">1.0.0</b></span><span>Windows 10 / 11 (64 bits)</span><span id="size"></span></div>
+    <a class="btn main big" id="dlbtn" href="Moonlight-Setup-1.1.0.exe" download>⬇ Télécharger Moonlight pour Windows</a>
+    <div class="meta"><span>Version <b id="ver">1.1.0</b></span><span>Windows 10 / 11 (64 bits)</span><span id="size"></span></div>
+    <div class="notes" id="notes" hidden><b>Nouveautés de la version <span id="notesver"></span></b><ul id="noteslist"></ul></div>
     <div class="steps">
       <div><b style="color:var(--text)">Télécharge</b> le fichier d'installation avec le bouton ci-dessus.</div>
       <div><b style="color:var(--text)">Lance</b> l'installateur et suis les étapes.</div>
@@ -202,10 +257,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section id="news"><div class="wrap">
   <div class="rv"><span class="tag">Nouveautés</span><h2>Journal des versions.</h2><p class="sub">Moonlight évolue régulièrement.</p></div>
   <div class="tl">
-    
-    
-    
-    <article class="rv"><h3>Version 1.0.0<small>Dernière</small></h3><p>Premier lancement de Moonlight : une bibliothèque de jeux HTML dans une interface sombre et néon, avec 6 jeux inclus.</p></article>
+    <article class="rv"><h3>Version 1.1.0<small>Dernière</small></h3><p><b>Moonlight Store &amp; Profils</b> : comptes utilisateurs (e-mail, pseudo, mot de passe) partagés avec le site, Store de jeux HTML créés par la communauté (compte requis, validation avant publication) et installation de mods Minecraft via Modrinth.</p></article>
+    <article class="rv"><h3>Version 1.0.6</h3><p><b>Mises à jour automatiques</b> : Moonlight vérifie les données du site, prévient quand une nouvelle version est disponible et l'installe en un clic.</p></article>
+    <article class="rv"><h3>Version 1.0.5</h3><p>Arrivée de <b>Moonlight Musics</b> (fichiers perso, playlists, radios), rafraîchissement automatique des bannières tous les 3 jours, et de nombreux nouveaux paramètres.</p></article>
+    <article class="rv"><h3>Version 1.0.4</h3><p>Bannières pour les jeux Epic et Xbox, bannières personnalisées sur les jeux PC, et 3 nouveaux jeux : Chute Lunaire, Démineur Lunaire, Duel Lunaire.</p></article>
+    <article class="rv"><h3>Versions 1.0.1 à 1.0.3</h3><p>Page Jeux PC (Steam, Epic, Xbox), présence Discord, temps de jeu, zone de notification et 6 langues.</p></article>
+    <article class="rv"><h3>Version 1.0.0</h3><p>Premier lancement de Moonlight : une bibliothèque de jeux HTML dans une interface sombre et néon, avec 6 jeux inclus.</p></article>
   </div>
 </div></section>
 
@@ -213,9 +270,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <div class="rv"><span class="tag">FAQ</span><h2>Questions fréquentes</h2></div>
   <details class="rv"><summary>Moonlight est-il gratuit ?</summary><p>Oui, Moonlight est gratuit.</p></details>
   <details class="rv"><summary>Sur quels systèmes fonctionne-t-il ?</summary><p>Sur Windows 10 et 11 (64 bits).</p></details>
-  
+  <details class="rv"><summary>Moonlight remplace-t-il Steam ou Epic ?</summary><p>Non. Il détecte tes jeux installés et les lance, mais ne les vend pas et ne remplace pas leurs launchers.</p></details>
   <details class="rv"><summary>Puis-je ajouter mes propres jeux HTML ?</summary><p>Oui : place le dossier du jeu dans Moonlight avec un petit fichier <code>game.json</code>, ou ajoute un lien web.</p></details>
-  
+  <details class="rv"><summary>Faut-il un compte pour utiliser Moonlight ?</summary><p>Non. Le launcher, tes jeux et la musique fonctionnent sans compte. Le compte (gratuit) n'est nécessaire que pour le Store de jeux HTML. Les mods Minecraft s'installent sans compte.</p></details>
+  <details class="rv"><summary>Les jeux du Store sont-ils sûrs ?</summary><p>Chaque jeu est vérifié par l'équipe avant publication, ne peut contenir ni programme ni script système, et s'exécute dans une fenêtre isolée sans accès à ton PC. Reste prudent : joue uniquement à ce que tu as envie d'installer.</p></details>
+  <details class="rv"><summary>D'où viennent les mods Minecraft ?</summary><p>De Modrinth, un service ouvert et populaire. Moonlight vérifie l'empreinte de chaque fichier, installe les dépendances obligatoires et te propose les mises à jour. CurseForge n'est pas géré pour le moment.</p></details>
+  <details class="rv"><summary>Comment Moonlight se met-il à jour ?</summary><p>Moonlight consulte régulièrement les données de ce site. Quand une nouvelle version existe, une bannière apparaît : un clic suffit pour la télécharger, la vérifier et l'installer. Rien n'est installé sans ton accord, et tu peux désactiver la vérification dans Paramètres → Mises à jour.</p></details>
+  <details class="rv"><summary>Peut-on écouter Spotify dans Moonlight Musics ?</summary><p>Non, le catalogue de Spotify n'est pas accessible. En revanche, tu peux ajouter tes fichiers, des radios et des liens audio.</p></details>
   <details class="rv"><summary>Mes données sont-elles envoyées quelque part ?</summary><p>Non. Ta bibliothèque, tes playlists et tes réglages restent sur ton PC.</p></details>
   <details class="rv"><summary>Windows affiche un avertissement à l'installation.</summary><p>L'application n'est pas signée numériquement : clique sur « Informations complémentaires » puis « Exécuter quand même ».</p></details>
 </div></section>
@@ -227,7 +288,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 let GAMES=[["Brise-Lune","#ffb347","▦","Casse-briques nocturne, 8 niveaux de cristaux lunaires, lasers et combos."],["Chute Lunaire","#6ea8ff","▦","Empile des blocs d'étoiles : le grand classique, version lunaire."],["Démineur Lunaire","#ff8a5a","✺","Retrouve les comètes cachées. 3 difficultés, premier clic toujours sûr."],["Duel Lunaire","#ff6b9d","◖","Duel de raquettes contre l'IA ou à deux sur le même clavier."],["Fusion Lunaire","#ff9a5a","❖","Puzzle de fusion 4×4 : de la Poussière jusqu'à l'Étoile."],["Lune Runner","#5ee0b0","➤","Saute par-dessus les cristaux et tiens le plus longtemps possible."],["Lune Serpent","#7c6cff","≋","Un serpent d'étoiles : avale les lunes, évite les cristaux."],["Mine Lunaire","#a99bff","✦","Jeu de clic et de gestion : mine la Lune, achète des machines."],["Nova Siège","#ff6b8b","✹","Siège spatial sans fin, boss toutes les 5 vagues, bombe nova."]];
 const gg=document.getElementById('gamegrid');
 const NEW4=['Chute Lunaire','Démineur Lunaire','Duel Lunaire'];
-GAMES=GAMES.filter(g=>!NEW4.includes(g[0]));
+
 GAMES.forEach(([n,c,g,d])=>{const e=document.createElement('div');e.className='game rv';e.style.setProperty('--c',c);e.innerHTML='<div class="g">'+g+'</div><b>'+n+'</b><span>'+d+'</span>';gg.appendChild(e)});
 // menu mobile
 const menu=document.getElementById('menu');
@@ -247,8 +308,112 @@ btn.addEventListener('click',e=>{
   e.preventDefault();
   fetch(btn.href,{method:'HEAD'}).then(r=>{if(r.ok)location.href=btn.href;else alert('Le fichier d’installation n’est pas encore disponible.')}).catch(()=>location.href=btn.href);
 });
-// taille du fichier (si servi en ligne)
-if(location.protocol!=='file:')fetch(btn.href,{method:'HEAD'}).then(r=>{const l=+r.headers.get('content-length');if(r.ok&&l)document.getElementById('size').textContent=(l/1048576).toFixed(0)+' Mo'}).catch(()=>{});
+// données de version publiées avec le site (le même latest.json est lu par Moonlight pour ses mises à jour)
+const sizeEl=document.getElementById('size');
+const showSize=b=>{if(b>0)sizeEl.textContent=(b/1048576).toFixed(0)+' Mo'};
+if(location.protocol!=='file:'){
+  fetch('latest.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    if(!j||!/^\d+\.\d+\.\d+$/.test(j.version||'')||!j.download||!/^https:\/\//.test(j.download.url||''))throw 0;
+    document.getElementById('ver').textContent=j.version;
+    btn.href=j.download.url;
+    showSize(j.download.size);
+    const n=Array.isArray(j.notes)?j.notes:(j.notes&&(j.notes.fr||j.notes.en))||[];
+    if(n.length){document.getElementById('notesver').textContent=j.version;const ul=document.getElementById('noteslist');n.slice(0,8).forEach(t=>{const li=document.createElement('li');li.textContent=String(t);ul.appendChild(li)});document.getElementById('notes').hidden=false}
+  }).catch(()=>{fetch(btn.href,{method:'HEAD'}).then(r=>{if(r.ok)showSize(+r.headers.get('content-length'))}).catch(()=>{})});
+}
+
+// Store : comptes Supabase (clé publique « anon » : la sécurité vient des règles côté serveur)
+(()=>{
+const SB='',KEY='';
+const off=document.getElementById('st-off'),on=document.getElementById('st-on');
+if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SB)||!KEY||KEY.startsWith('__')){off.hidden=false;return}
+on.hidden=false;
+const $=id=>document.getElementById(id);
+let sess=null;
+try{sess=JSON.parse(localStorage.getItem('ml_sess')||'null')}catch{}
+const save=s=>{sess=s;try{s?localStorage.setItem('ml_sess',JSON.stringify(s)):localStorage.removeItem('ml_sess')}catch{}};
+async function api(path,{method='GET',body,auth=true}={}){
+  const h={apikey:KEY,'Content-Type':'application/json'};
+  if(auth&&sess)h.Authorization='Bearer '+sess.access_token;else h.Authorization='Bearer '+KEY;
+  let r=await fetch(SB+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+  if(r.status===401&&auth&&sess&&sess.refresh_token){
+    const t=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:sess.refresh_token})});
+    if(t.ok){const j=await t.json();save({access_token:j.access_token,refresh_token:j.refresh_token,email:sess.email,name:sess.name});h.Authorization='Bearer '+sess.access_token;r=await fetch(SB+path,{method,headers:h,body:body?JSON.stringify(body):undefined})}
+    else save(null);
+  }
+  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch{}
+  if(!r.ok){const m=String((j&&(j.error_code||j.msg||j.message||j.error_description))||r.status).toLowerCase();throw new Error(m)}
+  return j;
+}
+const ERR=[[/invalid_credentials|invalid login/,'E-mail ou mot de passe incorrect.'],[/email_not_confirmed|not confirmed/,'Confirme d’abord ton adresse e-mail (vérifie ta boîte mail).'],[/user_already_exists|already registered/,'Un compte existe déjà avec cette adresse.'],[/weak_password|password/,'Mot de passe trop faible (8 caractères minimum).'],[/rate|over_.*limit|too many/,'Trop de tentatives, réessaie dans un moment.'],[/email/,'Adresse e-mail invalide.']];
+const errText=e=>{const m=String(e&&e.message||'');for(const[r,t]of ERR)if(r.test(m))return t;return 'Une erreur est survenue, réessaie.'};
+let mode='login';
+const msg=(t,ok)=>{const m=$('f-msg');m.textContent=t||'';m.className='msg'+(ok?' ok':'')};
+function paintForm(){
+  const f=$('frm'),t={login:'Se connecter',signup:'Créer un compte',forgot:'Mot de passe oublié'}[mode];
+  f.hidden=false;$('frm-t').textContent=t;$('f-go').textContent=mode==='forgot'?'Envoyer le lien':t;
+  $('l-name').hidden=mode!=='signup';$('l-pass').hidden=mode==='forgot';msg('');
+  $('f-pass').autocomplete=mode==='signup'?'new-password':'current-password';
+  const a1=$('a-1'),a2=$('a-2');
+  a1.textContent=mode==='login'?'Créer un compte':'Se connecter';a1.onclick=()=>{mode=mode==='login'?'signup':'login';paintForm()};
+  a2.hidden=mode!=='login';a2.textContent='Mot de passe oublié ?';a2.onclick=()=>{mode='forgot';paintForm()};
+}
+$('frm').addEventListener('submit',async e=>{
+  e.preventDefault();const mail=$('f-mail').value.trim(),pw=$('f-pass').value,nm=$('f-name').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(mail))return msg('Adresse e-mail invalide.');
+  if(mode==='signup'&&!/^[A-Za-z0-9_]{3,20}$/.test(nm))return msg('Pseudo : 3 à 20 caractères (lettres, chiffres, _).');
+  if(mode!=='forgot'&&(pw.length<8||pw.length>72))return msg('Mot de passe : 8 caractères minimum.');
+  $('f-go').disabled=true;
+  try{
+    if(mode==='forgot'){await api('/auth/v1/recover',{method:'POST',body:{email:mail},auth:false});msg('Si un compte existe, un e-mail vient d’être envoyé.',true)}
+    else if(mode==='signup'){
+      const ok=await api('/rest/v1/rpc/username_available',{method:'POST',body:{name:nm},auth:false});
+      if(ok===false)return msg('Ce pseudo est déjà pris.');
+      const j=await api('/auth/v1/signup',{method:'POST',body:{email:mail,password:pw,data:{username:nm}},auth:false});
+      if(j&&j.access_token){save({access_token:j.access_token,refresh_token:j.refresh_token,email:mail,name:nm});await afterLogin()}
+      else{msg('Compte créé ! Vérifie ta boîte mail pour confirmer ton adresse, puis connecte-toi.',true);mode='login';}
+    }else{
+      const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:mail,password:pw},auth:false});
+      save({access_token:j.access_token,refresh_token:j.refresh_token,email:mail,name:''});await afterLogin();
+    }
+  }catch(er){msg(errText(er))}finally{$('f-go').disabled=false}
+});
+async function afterLogin(){
+  try{const uid=JSON.parse(atob(sess.access_token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub;
+    const p=await api('/rest/v1/profiles?select=username&id=eq.'+encodeURIComponent(uid)+'&limit=1');if(p&&p[0])save({...sess,name:p[0].username})}catch{}
+  render();
+}
+function hue(s){let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x%360}
+async function games(){
+  const g=$('st-grid');g.replaceChildren();
+  try{
+    const rows=await api('/rest/v1/games?select=id,title,description,version,tags,downloads,profiles(username)&status=eq.approved&order=created_at.desc&limit=60');
+    $('st-empty').hidden=rows.length>0;
+    for(const r of rows){
+      if(!/^[0-9a-f-]{36}$/i.test(r.id))continue;
+      const d=document.createElement('div');d.className='sgame';d.style.setProperty('--c','hsl('+hue(r.id)+' 72% 62%)');
+      const b=document.createElement('b');b.textContent=r.title;
+      const sp=document.createElement('span');sp.textContent=r.description||'';
+      const m=document.createElement('div');m.className='meta2';
+      for(const t of ['par '+((r.profiles&&r.profiles.username)||'?'),'v'+r.version,'⬇ '+(r.downloads||0),...(r.tags||[]).slice(0,3)]){const i=document.createElement('i');i.textContent=t;m.appendChild(i)}
+      const a=document.createElement('a');a.className='btn main sm';a.href='moonlight://store/game/'+r.id;a.textContent='Ouvrir dans Moonlight';
+      d.append(b,sp,m,a);g.appendChild(d);
+    }
+  }catch{const p=$('st-empty');p.textContent='Impossible de charger le Store pour le moment.';p.hidden=false}
+}
+function render(){
+  const bar=$('acct');bar.replaceChildren();
+  if(sess){
+    $('frm').hidden=true;$('st-games').hidden=false;
+    const w=document.createElement('span');w.className='who';w.append('Connecté : ');const b=document.createElement('b');b.textContent=sess.name||sess.email;w.appendChild(b);
+    const o=document.createElement('button');o.className='btn sm';o.textContent='Se déconnecter';
+    o.onclick=async()=>{try{await api('/auth/v1/logout',{method:'POST'})}catch{}save(null);render()};
+    bar.append(w,o);games();
+  }else{$('st-games').hidden=true;paintForm()}
+}
+render();
+})();
+
 // étoiles
 (()=>{const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,S=[];
 function init(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:Math.min(140,W*H/9000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*.02+.005}))}

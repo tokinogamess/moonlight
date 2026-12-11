@@ -236,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <span class="tag" style="display:block;width:max-content;margin:0 auto 12px">DOWNLOAD</span>
     <h2>Télécharge Moonlight</h2>
     <p class="sub" style="margin:0 auto">Installateur Windows : raccourci bureau, menu Démarrer et désinstallation propre.</p>
-    <a class="btn main big" id="dlbtn" href="Moonlight-Setup-1.1.0.exe" download>⬇ Télécharger Moonlight pour Windows</a>
+    <a class="btn main big" id="dlbtn" href="https://github.com/tokinogamess/moonlight/releases/download/launcher/Moonlight-Setup-1.1.0.exe">⬇ Télécharger Moonlight pour Windows</a>
     <div class="meta"><span>Version <b id="ver">1.1.0</b></span><span>Windows 10 / 11 (64 bits)</span><span id="size"></span></div>
     <div class="notes" id="notes" hidden><b>Nouveautés de la version <span id="notesver"></span></b><ul id="noteslist"></ul></div>
     <div class="steps">
@@ -315,7 +315,7 @@ if(location.protocol!=='file:'){
   fetch('latest.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
     if(!j||!/^\d+\.\d+\.\d+$/.test(j.version||'')||!j.download||!/^https:\/\//.test(j.download.url||''))throw 0;
     document.getElementById('ver').textContent=j.version;
-    btn.href=j.download.url;
+    // Le lien de téléchargement reste fixé sur la release GitHub configurée dans le HTML.
     showSize(j.download.size);
     const n=Array.isArray(j.notes)?j.notes:(j.notes&&(j.notes.fr||j.notes.en))||[];
     if(n.length){document.getElementById('notesver').textContent=j.version;const ul=document.getElementById('noteslist');n.slice(0,8).forEach(t=>{const li=document.createElement('li');li.textContent=String(t);ul.appendChild(li)});document.getElementById('notes').hidden=false}

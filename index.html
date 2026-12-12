@@ -158,7 +158,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <a class="btn main" href="#download">⬇ Télécharger pour Windows</a>
     <a class="btn" href="#fonctions">Découvrir</a>
   </div>
-  <div class="chips"><span>Gratuit</span><span>Windows 10 / 11</span><span>6 langues</span><span>9 jeux inclus</span></div>
+  <div class="chips"><span>Gratuit</span><span>Windows 10 / 11</span><span>6 langues</span><span>15 jeux inclus</span></div>
   <div class="mock rv" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div>
     <div class="body"><div class="side"><div class="a">Bibliothèque</div><div>Jeux PC</div><div>Musique</div><div>Paramètres</div></div>
     <div class="cards">
@@ -191,8 +191,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div></section>
 
 <section id="jeux"><div class="wrap">
-  <div class="rv"><span class="tag">Jeux</span><h2>9 jeux lunaires inclus.</h2><p class="sub">Des jeux HTML fournis avec Moonlight, jouables hors ligne dès l'installation.</p></div>
+  <div class="rv"><span class="tag">Jeux</span><h2>15 jeux inclus.</h2><p class="sub">Des jeux HTML fournis avec Moonlight, jouables hors ligne dès l'installation.</p></div>
   <div class="grid" id="gamegrid"></div>
+  <div class="rv" style="margin-top:48px"><span class="tag">Multijoueur en ligne</span><h3 style="font-size:24px;margin-bottom:6px">6 jeux en ligne inclus.</h3><p class="sub" style="margin-bottom:22px">Lichess, skribbl.io, slither.io, agar.io, Krunker.io et diep.io : des jeux multijoueurs existants, lancés depuis Moonlight dans une fenêtre isolée. Ils appartiennent à leurs créateurs, Internet est nécessaire et leurs propres règles s'appliquent.</p></div>
+  <div class="grid" id="onlinegrid"></div>
+  <div class="rv" style="margin-top:48px"><span class="tag">Thèmes</span><h3 style="font-size:24px;margin-bottom:6px">6 thèmes + un écran d'accueil animé.</h3><p class="sub" style="margin-bottom:22px">Néon, Verre, Minimaliste, Anime, Rétro 8-bit et Galaxie, avec fonds illustrés, couleur d'accent automatique et possibilité d'utiliser ta propre image de fond.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px"><div class="rv" style="border-radius:14px;overflow:hidden;border:1px solid rgba(190,195,255,.18)"><div style="height:110px;background:linear-gradient(180deg,#0d0120,#3b0a5e 55%,#ff3fd0)"></div><div style="padding:10px 12px;font-weight:600">Néon / Cyberpunk</div></div><div class="rv" style="border-radius:14px;overflow:hidden;border:1px solid rgba(190,195,255,.18)"><div style="height:110px;background:linear-gradient(180deg,#3e2f9e,#8c6bdc 50%,#ffd0cf)"></div><div style="padding:10px 12px;font-weight:600">Verre</div></div><div class="rv" style="border-radius:14px;overflow:hidden;border:1px solid rgba(190,195,255,.18)"><div style="height:110px;background:linear-gradient(180deg,#030305,#1c1c26)"></div><div style="padding:10px 12px;font-weight:600">Minimaliste</div></div><div class="rv" style="border-radius:14px;overflow:hidden;border:1px solid rgba(190,195,255,.18)"><div style="height:110px;background:linear-gradient(180deg,#26104d,#8a3d9e 50%,#ffc9c0)"></div><div style="padding:10px 12px;font-weight:600">Anime / Japonais</div></div><div class="rv" style="border-radius:14px;overflow:hidden;border:1px solid rgba(190,195,255,.18)"><div style="height:110px;background:linear-gradient(180deg,#050b3a,#2c63c4 70%,#1c7a42 71%)"></div><div style="padding:10px 12px;font-weight:600">Rétro 8-bit</div></div><div class="rv" style="border-radius:14px;overflow:hidden;border:1px solid rgba(190,195,255,.18)"><div style="height:110px;background:radial-gradient(circle at 70% 40%,#8f6bff,#1b0b4a 45%,#04020c)"></div><div style="padding:10px 12px;font-weight:600">Espace / Galaxie</div></div></div>
 </div></section>
 
 <section id="musique"><div class="wrap split">
@@ -236,8 +240,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <span class="tag" style="display:block;width:max-content;margin:0 auto 12px">DOWNLOAD</span>
     <h2>Télécharge Moonlight</h2>
     <p class="sub" style="margin:0 auto">Installateur Windows : raccourci bureau, menu Démarrer et désinstallation propre.</p>
-    <a class="btn main big" id="dlbtn" href="https://github.com/tokinogamess/moonlight/releases/download/launcher/Moonlight-Setup-1.1.0.exe">⬇ Télécharger Moonlight pour Windows</a>
-    <div class="meta"><span>Version <b id="ver">1.1.0</b></span><span>Windows 10 / 11 (64 bits)</span><span id="size"></span></div>
+    <a class="btn main big" id="dlbtn" href="Moonlight-Setup-1.2.0.exe" download>⬇ Télécharger Moonlight pour Windows</a>
+    <div class="meta"><span>Version <b id="ver">1.2.0</b></span><span>Windows 10 / 11 (64 bits)</span><span id="size"></span></div>
     <div class="notes" id="notes" hidden><b>Nouveautés de la version <span id="notesver"></span></b><ul id="noteslist"></ul></div>
     <div class="steps">
       <div><b style="color:var(--text)">Télécharge</b> le fichier d'installation avec le bouton ci-dessus.</div>
@@ -257,7 +261,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section id="news"><div class="wrap">
   <div class="rv"><span class="tag">Nouveautés</span><h2>Journal des versions.</h2><p class="sub">Moonlight évolue régulièrement.</p></div>
   <div class="tl">
-    <article class="rv"><h3>Version 1.1.0<small>Dernière</small></h3><p><b>Moonlight Store &amp; Profils</b> : comptes utilisateurs (e-mail, pseudo, mot de passe) partagés avec le site, Store de jeux HTML créés par la communauté (compte requis, validation avant publication) et installation de mods Minecraft via Modrinth.</p></article>
+    <article class="rv"><h3>Version 1.2.0<small>Dernière</small></h3><p><b>Thèmes</b> : Néon, Verre, Minimaliste, Anime, Rétro 8-bit, Galaxie, image de fond personnalisée et écran d'accueil animé au lancement.</p></article>
+    <article class="rv"><h3>Version 1.1.1</h3><p><b>12 nouveaux jeux</b> : Quatre Lunaires, Morpion Ultime, Memory Duel, Dames Lunaires, 2048, Blocs Classiques, et 6 jeux multijoueurs en ligne (Lichess, skribbl.io, slither.io, agar.io, Krunker.io, diep.io).</p></article>
+    <article class="rv"><h3>Version 1.1.0</h3><p><b>Moonlight Store &amp; Profils</b> : comptes utilisateurs (e-mail, pseudo, mot de passe) partagés avec le site, Store de jeux HTML créés par la communauté (compte requis, validation avant publication) et installation de mods Minecraft via Modrinth.</p></article>
     <article class="rv"><h3>Version 1.0.6</h3><p><b>Mises à jour automatiques</b> : Moonlight vérifie les données du site, prévient quand une nouvelle version est disponible et l'installe en un clic.</p></article>
     <article class="rv"><h3>Version 1.0.5</h3><p>Arrivée de <b>Moonlight Musics</b> (fichiers perso, playlists, radios), rafraîchissement automatique des bannières tous les 3 jours, et de nombreux nouveaux paramètres.</p></article>
     <article class="rv"><h3>Version 1.0.4</h3><p>Bannières pour les jeux Epic et Xbox, bannières personnalisées sur les jeux PC, et 3 nouveaux jeux : Chute Lunaire, Démineur Lunaire, Duel Lunaire.</p></article>
@@ -272,6 +278,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   <details class="rv"><summary>Sur quels systèmes fonctionne-t-il ?</summary><p>Sur Windows 10 et 11 (64 bits).</p></details>
   <details class="rv"><summary>Moonlight remplace-t-il Steam ou Epic ?</summary><p>Non. Il détecte tes jeux installés et les lance, mais ne les vend pas et ne remplace pas leurs launchers.</p></details>
   <details class="rv"><summary>Puis-je ajouter mes propres jeux HTML ?</summary><p>Oui : place le dossier du jeu dans Moonlight avec un petit fichier <code>game.json</code>, ou ajoute un lien web.</p></details>
+  <details class="rv"><summary>Puis-je utiliser mon propre fond d'écran ?</summary><p>Oui : Paramètres → Thèmes &amp; fond d'écran → « Choisir une image » (PNG, JPG ou WebP, 12 Mo max). Tu peux régler l'assombrissement et le flou, et désactiver l'écran d'accueil.</p></details>
+  <details class="rv"><summary>Les jeux en ligne sont-ils hébergés par Moonlight ?</summary><p>Non. Lichess, skribbl.io, slither.io, agar.io, Krunker.io et diep.io sont des sites existants que Moonlight ouvre dans une fenêtre isolée. Ils nécessitent Internet, et leurs comptes, publicités et conditions sont ceux de leurs créateurs.</p></details>
   <details class="rv"><summary>Faut-il un compte pour utiliser Moonlight ?</summary><p>Non. Le launcher, tes jeux et la musique fonctionnent sans compte. Le compte (gratuit) n'est nécessaire que pour le Store de jeux HTML. Les mods Minecraft s'installent sans compte.</p></details>
   <details class="rv"><summary>Les jeux du Store sont-ils sûrs ?</summary><p>Chaque jeu est vérifié par l'équipe avant publication, ne peut contenir ni programme ni script système, et s'exécute dans une fenêtre isolée sans accès à ton PC. Reste prudent : joue uniquement à ce que tu as envie d'installer.</p></details>
   <details class="rv"><summary>D'où viennent les mods Minecraft ?</summary><p>De Modrinth, un service ouvert et populaire. Moonlight vérifie l'empreinte de chaque fichier, installe les dépendances obligatoires et te propose les mises à jour. CurseForge n'est pas géré pour le moment.</p></details>
@@ -286,10 +294,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <script>
 let GAMES=[["Brise-Lune","#ffb347","▦","Casse-briques nocturne, 8 niveaux de cristaux lunaires, lasers et combos."],["Chute Lunaire","#6ea8ff","▦","Empile des blocs d'étoiles : le grand classique, version lunaire."],["Démineur Lunaire","#ff8a5a","✺","Retrouve les comètes cachées. 3 difficultés, premier clic toujours sûr."],["Duel Lunaire","#ff6b9d","◖","Duel de raquettes contre l'IA ou à deux sur le même clavier."],["Fusion Lunaire","#ff9a5a","❖","Puzzle de fusion 4×4 : de la Poussière jusqu'à l'Étoile."],["Lune Runner","#5ee0b0","➤","Saute par-dessus les cristaux et tiens le plus longtemps possible."],["Lune Serpent","#7c6cff","≋","Un serpent d'étoiles : avale les lunes, évite les cristaux."],["Mine Lunaire","#a99bff","✦","Jeu de clic et de gestion : mine la Lune, achète des machines."],["Nova Siège","#ff6b8b","✹","Siège spatial sans fin, boss toutes les 5 vagues, bombe nova."]];
+GAMES.push(["Quatre Lunaires","#ffb347","◉","Aligne 4 lunes : contre l'IA (3 niveaux) ou à deux."],["Morpion Ultime","#5ee0b0","✕","9 grilles en une : ton coup décide où l'adversaire joue."],["Memory Duel","#a99bff","❖","Retrouve les paires, seul, contre l'IA ou à deux."],["Dames Lunaires","#6ea8ff","♛","Prises obligatoires, rafles et dames. IA ou 2 joueurs."],["2048","#ffb347","2048","Le célèbre puzzle open source (MIT) de Gabriele Cirulli."],["Blocs Classiques","#7c6cff","▦","Le jeu de blocs qui tombent, open source (MIT) de Jake Gordon."]);
 const gg=document.getElementById('gamegrid');
 const NEW4=['Chute Lunaire','Démineur Lunaire','Duel Lunaire'];
 
 GAMES.forEach(([n,c,g,d])=>{const e=document.createElement('div');e.className='game rv';e.style.setProperty('--c',c);e.innerHTML='<div class="g">'+g+'</div><b>'+n+'</b><span>'+d+'</span>';gg.appendChild(e)});
+
+const og=document.getElementById('onlinegrid');
+[["Lichess","#5ee0b0","♞","Échecs en ligne gratuits, sans publicité."],["skribbl.io","#ff6b9d","✎","Dessine et devine avec tes amis."],["slither.io","#7c6cff","≋","Un serpent géant en ligne."],["agar.io","#ffb347","◉","Grossis en avalant les plus petits."],["Krunker.io","#ff6b8b","✹","FPS rapide dans le navigateur."],["diep.io","#6ea8ff","✦","Pilote un char et domine l'arène."]].forEach(([n,c,g,d])=>{const e=document.createElement('div');e.className='game rv';e.style.setProperty('--c',c);const a=document.createElement('div');a.className='g';a.textContent=g;const b=document.createElement('b');b.textContent=n;const sp=document.createElement('span');sp.textContent=d;e.append(a,b,sp);og.appendChild(e)});
+
 // menu mobile
 const menu=document.getElementById('menu');
 document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
@@ -315,7 +328,7 @@ if(location.protocol!=='file:'){
   fetch('latest.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
     if(!j||!/^\d+\.\d+\.\d+$/.test(j.version||'')||!j.download||!/^https:\/\//.test(j.download.url||''))throw 0;
     document.getElementById('ver').textContent=j.version;
-    // Le lien de téléchargement reste fixé sur la release GitHub configurée dans le HTML.
+    btn.href=j.download.url;
     showSize(j.download.size);
     const n=Array.isArray(j.notes)?j.notes:(j.notes&&(j.notes.fr||j.notes.en))||[];
     if(n.length){document.getElementById('notesver').textContent=j.version;const ul=document.getElementById('noteslist');n.slice(0,8).forEach(t=>{const li=document.createElement('li');li.textContent=String(t);ul.appendChild(li)});document.getElementById('notes').hidden=false}

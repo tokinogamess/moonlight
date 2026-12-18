@@ -1,37 +1,43 @@
 {
   "name": "Moonlight",
-  "version": "1.1.0",
-  "date": "2026-12-11",
+  "version": "1.3.1",
+  "date": "2026-12-18",
   "download": {
-    "url": "https://github.com/tokinogamess/moonlight/releases/download/launcher/Moonlight-Setup-1.1.0.exe/Moonlight-Setup-1.1.0.exe",
-    "sha256": "75acc883e8ff0b4fc951a0e08f39af67fcceffeffdc18917c997c603c4b17e21",
-    "size": 82173846
+    "url": "https://github.com/tokinogamess/moonlight/releases/download/launcher/Moonlight-Setup-1.3.1.exe",
+    "sha256": "58b72e5d5beecf4fde9a5003650bcde809d42f61f0b34addbbffa44d7edc7837",
+    "size": 82828711
   },
   "page": "https://tokinogamess.github.io/moonlight/",
   "notes": {
     "fr": [
-      "Mises à jour automatiques : Moonlight prévient quand une nouvelle version est disponible et l'installe en un clic.",
-      "Les informations de version viennent du fichier latest.json publié avec le site."
+      "Epic Games : détection du nouveau lanceur Epic (réécrit en 2026) + dossiers « Epic Games » classiques.",
+      "Nouveaux lanceurs : GOG, EA app et Ubisoft Connect détectés automatiquement ; ajoute aussi tes propres dossiers de jeux dans les réglages.",
+      "Écran de lancement plus long et plus fiable ; aperçus des thèmes de nouveau visibles."
     ],
     "en": [
-      "Automatic updates: Moonlight tells you when a new version is available and installs it in one click.",
-      "Version information comes from the latest.json file published with the website."
+      "Epic Games: detection of the new Epic launcher (rewritten in 2026) plus classic \"Epic Games\" folders.",
+      "New launchers: GOG, EA app and Ubisoft Connect are detected automatically; you can also add your own game folders in settings.",
+      "Longer, more reliable launch screen; theme previews are visible again."
     ],
     "es": [
-      "Actualizaciones automáticas: Moonlight avisa cuando hay una nueva versión y la instala con un clic.",
-      "La información de versión procede del archivo latest.json publicado con el sitio."
+      "Epic Games: detección del nuevo launcher de Epic (reescrito en 2026) y de las carpetas «Epic Games» clásicas.",
+      "Nuevos launchers: GOG, EA app y Ubisoft Connect se detectan automáticamente; también puedes añadir tus propias carpetas de juegos en los ajustes.",
+      "Pantalla de inicio más larga y fiable; las vistas previas de los temas vuelven a verse."
     ],
     "de": [
-      "Automatische Updates: Moonlight meldet neue Versionen und installiert sie mit einem Klick.",
-      "Die Versionsdaten stammen aus der Datei latest.json, die mit der Website veröffentlicht wird."
+      "Epic Games: Erkennung des neuen Epic-Launchers (2026 neu geschrieben) sowie klassischer „Epic Games“-Ordner.",
+      "Neue Launcher: GOG, EA app und Ubisoft Connect werden automatisch erkannt; in den Einstellungen kannst du auch eigene Spielordner hinzufügen.",
+      "Längerer, zuverlässigerer Startbildschirm; Theme-Vorschauen sind wieder sichtbar."
     ],
     "pt": [
-      "Atualizações automáticas: o Moonlight avisa quando há uma nova versão e instala-a com um clique.",
-      "As informações de versão vêm do ficheiro latest.json publicado com o site."
+      "Epic Games: deteção do novo launcher da Epic (reescrito em 2026) e das pastas «Epic Games» clássicas.",
+      "Novos launchers: GOG, EA app e Ubisoft Connect são detetados automaticamente; também podes adicionar as tuas pastas de jogos nas definições.",
+      "Ecrã de arranque mais longo e fiável; as pré-visualizações dos temas voltam a aparecer."
     ],
     "it": [
-      "Aggiornamenti automatici: Moonlight avvisa quando c'è una nuova versione e la installa con un clic.",
-      "Le informazioni sulla versione provengono dal file latest.json pubblicato con il sito."
+      "Epic Games: rilevamento del nuovo launcher Epic (riscritto nel 2026) e delle cartelle «Epic Games» classiche.",
+      "Nuovi launcher: GOG, EA app e Ubisoft Connect vengono rilevati automaticamente; nelle impostazioni puoi aggiungere anche le tue cartelle di giochi.",
+      "Schermata di avvio più lunga e affidabile; le anteprime dei temi sono di nuovo visibili."
     ]
   }
 }
